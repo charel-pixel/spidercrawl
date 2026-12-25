@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpiderCrawl</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🕷️ SpiderCrawl</h1>
+      <p class="subtitle">Paste a URL, choose what to extract, and crawl.</p>
+    </header>
+
+    <main>
+      <form id="crawl-form">
+        <label class="url-row">
+          <span>Start URL</span>
+          <input id="url" type="url" placeholder="https://example.com" required />
+        </label>
+
+        <div class="grid">
+          <label>
+            Max pages
+            <input id="max-pages" type="number" min="1" max="500" value="20" />
+          </label>
+          <label>
+            Delay between requests (ms)
+            <input id="delay" type="number" min="0" max="10000" value="500" />
+          </label>
+        </div>
+
+        <fieldset>
+          <legend>Extract</legend>
+          <label><input id="opt-text" type="checkbox" checked /> Text</label>
+          <label><input id="opt-images" type="checkbox" checked /> Images</label>
+          <label><input id="opt-videos" type="checkbox" checked /> Videos</label>
+          <label><input id="opt-links" type="checkbox" checked /> Links</label>
+        </fieldset>
+
+        <label class="inline">
+          <input id="same-domain" type="checkbox" checked />
+          Stay on the same domain
+        </label>
+
+        <div class="buttons">
+          <button id="start" type="submit">Start crawl</button>
+          <button id="export" type="button" disabled>Export JSON</button>
+        </div>
+      </form>
+
+      <p id="status" class="status">Ready.</p>
+      <section id="results"></section>
+    </main>
+
+    <script src="main.js" defer></script>
+  </body>
+</html>
